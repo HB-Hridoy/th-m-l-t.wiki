@@ -1,0 +1,6 @@
+- [Home](Home)
+- [Guidelines](Guidelines)
+  - [Text Formatter](Text-Formatter)
+  - [Color Themes JSON Schema](Color-Themes-JSON-Schema)
+  - [Fonts JSON Schema](Fonts-JSON-Schema)
+  - [Translation JSON Schema](Translation-JSON-Schema)
