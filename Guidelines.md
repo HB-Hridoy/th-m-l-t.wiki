@@ -1,5 +1,3 @@
-# 📝 Guidelines
-
 ## ✨ Text Formatting
 - [Text Formatting](Text-Formatter)
 
