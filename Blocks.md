@@ -1,335 +1,415 @@
-### Initialize
+# 🧩 Blocks
+<details>
+  <summary><kbd>Methods</kbd></summary>
 
-![Initialize](https://github.com/HB-Hridoy/th-m-l-t/blob/dev/out/blocks/Initialize_Method.png?raw=true)
 
-Initializes the data. Ensure correct structured data for each parameter.
-For more information, visit: https://github.com/HB-Hridoy/th-m-l-t/wiki/Guidelines.
+### 🟪 `Initialize`
 
-| Parameter | Type
-| - | - |
-| colorThemes | text
-| fonts | text
-| translations | text
+> **Purpose:** Initializes and loads data for color themes, fonts, and translations.
+> 
+![Initialize_Method](https://github.com/user-attachments/assets/e738b356-4d0d-4d65-85b6-6b77e3bfddef)
 
-### ApplyFormatting
+| Parameter     | Type |
+|--------------|------|
+| colorThemes  | text |
+| fonts        | text |
+| translations | text |
 
-![ApplyFormatting](https://github.com/HB-Hridoy/th-m-l-t/blob/dev/out/blocks/ApplyFormatting_Method.png?raw=true)
 
-Applies formatting to a specific layout.
+🔧 Need help configuring your **Translations**, **Fonts**, or **Colors**?
 
-Parameters:
-- layout (component): The arrangement to apply formatting to.
+📖 Follow the official [Data Configuration Guide →](https://github.com/HB-Hridoy/th-m-l-t/wiki/Guidelines#-data-configuration-guide) to set up your JSON schemas correctly.
 
-How it works:
-This block scans all text views within the provided layout. It looks for texts starting with '[' and ending with ']', containing three comma-separated values (e.g., [1,2,3]my text or [name,regular,label]).
-These entries are then formatted using the active language and theme mode.
+---
 
-| Parameter | Type
-| - | - |
-| layout | component
+### 🟪 `ApplyFormatting`
 
-### ApplyCustomizedFormatting
+> **Purpose:** Applies formatting to a layout using the *active* theme and language.
 
-![](https://github.com/HB-Hridoy/th-m-l-t/blob/dev/out/blocks/ApplyCustomizedFormatting_Method.png?raw=true)
+![ApplyFormatting_Method](https://github.com/user-attachments/assets/cc2e595a-448f-41bc-aee4-50af1e5c90db)
 
-Applies formatting to a specific layout.
 
-Parameters:
-- layout (component): The arrangement to apply formatting to.
-- themeMode (String): Specifies the theme mode for the color. Must be one of the predefined values from Modes
-- languageCode (String): Specifies the translation language. Must be one of the predefined values from SupportedLanguages
-  How it works:
-  This block scans all text views within the provided layout. It looks for texts starting with '[' and ending with ']', containing three comma-separated values (e.g., [1,2,3]my text or [name,regular,label]).
-  These entries are then formatted using the themeMode and languageCode.
+| Parameter | Type      |
+|-----------|-----------|
+| layout    | component |
 
-| Parameter | Type
-| - | - |
-| layout | component
-| themeMode | text
-| languageCode | text
 
-### Get
+---
 
-![Get](https://github.com/HB-Hridoy/th-m-l-t/blob/dev/out/blocks/Get_Method.png?raw=true)
+### 🟪 `ApplyCustomizedFormatting`
 
-Accesses keys or values from the preloaded dataset
+> **Purpose:** Applies formatting to a layout using a **specific** theme and language.
 
-* Return type: `list`
+![ApplyCustomizedFormatting_Method](https://github.com/user-attachments/assets/08c81585-94ab-4a32-a827-b916cd19fc15)
 
-| Parameter | Type
-| - | - |
-| data | All <small><mark>(helper blocks)</mark></small>
 
-* Enums for **All**: `PrimitiveKeys`, `SemanticKeys`, `ThemeModes`, `FontTags`, `FontShortTags`, `TranslationKeys`, `SupportedLanguages`
+| Parameter     | Type |
+|---------------|------|
+| layout        | component |
+| themeMode     | text |
+| languageCode  | text |
 
-### GetTranslation
 
-![GetTranslation](https://github.com/HB-Hridoy/th-m-l-t/blob/dev/out/blocks/GetTranslation_Method.png?raw=true)
 
+---
 
-Retrieves the value for the given translationKey in the active translation language
+### 🟪 `Get`
 
-Parameters:
-- translationKey (String): The identifier for a specific translation entry
+> **Purpose:** Retrieves a list of values for a given data category.
 
-Returns:
-- If a translation for the given translationKey is not found, returns 'Not Found'.
+![Get_Method](https://github.com/user-attachments/assets/43b871ff-400c-46fd-8eb0-bd6976675b41)
 
-* Return type: `text`
 
-| Parameter | Type
-| - | - |
-| translationKey | text
+| Parameter | Type |
+|-----------|------|
+| data      | All <sub>(helper enums)</sub> |
 
-### GetTranslationForLanguage
+**Return:** `list`  
+**Why:** Returns the complete list of items for enums like `PrimitiveKeys`, `SemanticKeys`, `ThemeModes`, `FontTags`, `FontShortTags`, `TranslationKeys`, `SupportedLanguages`.
 
-![GetTranslationForLanguage](https://github.com/HB-Hridoy/th-m-l-t/blob/dev/out/blocks/GetTranslationForLanguage_Method.png?raw=true)
+---
 
-Retrieves the value for the specified translationKey in the given language code.
+### 🟪 `GetTranslation`
 
-Parameters:
-- translationKey (String): The identifier for a specific translation entry
+> **Purpose:** Returns a translation for a given key using the *active language*.
 
-- languageCode (String): Specifies the translation language. Must be one of the predefined values from SupportedLanguages
-  Returns:
-- If a translation for the given translationKey is not found, returns 'Not Found'.
-- If the provided languageCode is not in SupportedLanguages, returns 'languageCode is not supported'.
+![GetTranslation_Method](https://github.com/user-attachments/assets/9aa0d7be-7960-42c4-9033-01d9ecb41705)
 
-* Return type: `text`
 
-| Parameter | Type
-| - | - |
-| translationKey | text
-| languageCode | text
+| Parameter      | Type |
+|----------------|------|
+| translationKey | text |
 
-### GetPrimitiveColor
+**Return:** `text`  
+**Why:** Returns the corresponding translation string, or `Not Found` if missing.
 
-![GetPrimitiveColor](https://github.com/HB-Hridoy/th-m-l-t/blob/dev/out/blocks/GetPrimitiveColor_Method.png?raw=true)
+---
 
-This method retrieves the integer value of a primitive color for a given key from the Primitive Colors.
+### 🟪 `GetFont`
 
-Parameters:
+> **Purpose:** Returns a font name for a given key using the *tag*.
 
-- key (String): The identifier for the desired primitive color.
-  Returns:
+<img width="207" alt="GetFont_Method" src="https://github.com/user-attachments/assets/85db8b5f-d8c4-4add-82bf-c53af602476e" />
 
-- The resolved integer color value if the key exists in the Primitive Colors.
-- '-1' if the key does not exist, indicating an error.
 
-* Return type: `number`
+| Parameter      | Type |
+|----------------|------|
+| tag | text |
 
-| Parameter | Type
-| - | - |
-| key | text
+**Return:** `text`  
+**Why:** Returns the corresponding font name, or `Font not found` if missing.
 
-### GetSemanticColorSource
+---
 
-![GetSemanticColorSource](https://github.com/HB-Hridoy/th-m-l-t/blob/dev/out/blocks/GetSemanticColorSource_Method.png?raw=true)
+### 🟪 `GetTranslationForLanguage`
 
-This method retrieves the source reference of a semantic color as a String for a given key in the currently active theme mode.
+> **Purpose:** Returns a translation for a key in a **specific language**.
 
-Parameters:
+![GetTranslationForLanguage_Method](https://github.com/user-attachments/assets/167c2008-1c88-4200-bdf2-351dbbacea34)
 
-- key (String): The identifier for the desired semantic color.
-  Returns:
 
-- A String containing the source reference of the semantic color if found.
-- A descriptive error message if the active theme mode or the key does not exist.
+| Parameter      | Type |
+|----------------|------|
+| translationKey | text |
+| languageCode   | text |
 
-* Return type: `text`
+**Return:** `text`  
+**Why:**
+- Returns the translation string if found.
+- Returns `Not Found` if the key is missing.
+- Returns `'languageCode' is not supported` if the languageCode is invalid.
 
-| Parameter | Type
-| - | - |
-| key | text
+---
 
-### GetSemanticColor
+### 🟪 `GetPrimitiveColor`
 
-![GetSemanticColor](https://github.com/HB-Hridoy/th-m-l-t/blob/dev/out/blocks/GetSemanticColor_Method.png?raw=true)
+> **Purpose:** Retrieves a **primitive color** as an integer value.
 
-This method retrieves the resolved integer value of a semantic color from primitive colors for a given key in the currently active theme mode.
+![GetPrimitiveColor_Method](https://github.com/user-attachments/assets/e2005f38-662e-4fee-b679-cdd7e2a3a076)
 
-Parameters:
 
-- key (String): The name or identifier of the semantic color to retrieve from primitive colors .
-  Returns:
+| Parameter | Type |
+|-----------|------|
+| key       | text |
 
-- The resolved color value as an int if the key exists in the active theme mode.
-- '-1' if:
-  - The active theme mode does not exist in the Semantic Colors.
-  - The specified Semantic Color does not exist in the Theme Mode.
+**Return:** `number`  
+**Why:**
+- Returns the integer color value if key exists.
+- Returns `-1` if not found (error condition).
 
-* Return type: `number`
+---
 
-| Parameter | Type
-| - | - |
-| key | text
+### 🟪 `GetSemanticColorSource`
 
-### GetSemanticColorByThemeMode
+> **Purpose:** Retrieves the **source reference** of a semantic color for the *active theme*.
 
-![GetSemanticColorByThemeMode](https://github.com/HB-Hridoy/th-m-l-t/blob/dev/out/blocks/GetSemanticColorByThemeMode_Method.png?raw=true)
+![GetSemanticColorSource_Method](https://github.com/user-attachments/assets/951d3459-2a51-4a37-ab3d-e450e3c9e6cf)
 
-This method retrieves the resolved integer value of a semantic color from primitive colors for a given key and theme mode.
 
-Parameters:
+| Parameter | Type |
+|-----------|------|
+| key       | text |
 
-- key (String): The name or identifier of the semantic color to retrieve from primitive colors.
-- themeMode (String): Specifies the theme mode for the color. Must be one of the predefined values from Modes
-  Returns:
+**Return:** `text`  
+**Why:**
+- Returns the primitive color key.
+- Returns a detailed error if the theme or key doesn't exist.
 
-- The resolved color value as an int if the key exists in the active theme mode.
-- '-1' if:
-  - The theme mode does not exist in the Semantic Colors.
-  - The specified Semantic Color does not exist in the Theme Mode.
+---
 
-* Return type: `number`
+### 🟪 `GetSemanticColor`
 
-| Parameter | Type
-| - | - |
-| key | text
-| themeMode | text
+> **Purpose:** Retrieves a semantic color value (int) for the *active theme mode*.
 
+![GetSemanticColor_Method](https://github.com/user-attachments/assets/69fdb272-a2dd-4ecd-a995-17bf5cb81118)
 
-## <kbd>Setters:</kbd>
-**ThMLT** has total 8 setter properties.
 
-### FontRegular
+| Parameter | Type |
+|-----------|------|
+| key       | text |
 
-![FontRegular](https://github.com/HB-Hridoy/th-m-l-t/blob/dev/out/blocks/FontRegular_Set_Property.png?raw=true)
+**Return:** `number`  
+**Why:**
+- Returns resolved color as int if found.
+- Returns `-1` if theme mode or color key is invalid.
 
-The regular font style
+---
 
-* Input type: `text`
+### 🟪 `GetSemanticColorByThemeMode`
 
-### FontBold
+> **Purpose:** Retrieves a semantic color value for a **specific theme mode**.
 
-![FontBold](https://github.com/HB-Hridoy/th-m-l-t/blob/dev/out/blocks/FontBold_Set_Property.png?raw=true)
+![GetSemanticColorByThemeMode_Method](https://github.com/user-attachments/assets/ce08673c-71c2-4871-b4c2-e4e3c66cd260)
 
-The bold font style
 
-* Input type: `text`
+| Parameter  | Type |
+|------------|------|
+| key        | text |
+| themeMode  | text |
 
-### FontMaterial
+**Return:** `number`  
+**Why:**
+- Returns resolved color as int if key exists in the given mode.
+- Returns `-1` for missing theme/key.
 
-![FontMaterial](https://github.com/HB-Hridoy/th-m-l-t/blob/dev/out/blocks/FontMaterial_Set_Property.png?raw=true)
 
-The material font style
 
-* Input type: `text`
+</details>
 
-### ColorPrimary
 
-![ColorPrimary](https://github.com/HB-Hridoy/th-m-l-t/blob/dev/out/blocks/ColorPrimary_Set_Property.png?raw=true)
+<details>
+  <summary><kbd>Properties</kbd></summary>
 
-The primary color
+## 🔧 <kbd>Setters</kbd>
 
-* Input type: `number`
+### 🟩 `FontRegular`
+> Sets the **regular font**.
 
-### ColorSecondary
+![FontRegular_Set_Property](https://github.com/user-attachments/assets/0e5d9b18-dbb9-476f-91de-1dd9de94024a)
 
-![ColorSecondary](https://github.com/HB-Hridoy/th-m-l-t/blob/dev/out/blocks/ColorSecondary_Set_Property.png?raw=true)
 
-The secondary color
+| Input | Type |
+|-------|------|
+| font  | text |
 
-* Input type: `number`
+---
 
-### ColorAccent
+### 🟩 `FontBold`
+> Sets the **bold font**.
 
-![ColorAccent](https://github.com/HB-Hridoy/th-m-l-t/blob/dev/out/blocks/ColorAccent_Set_Property.png?raw=true)
+![FontBold_Set_Property](https://github.com/user-attachments/assets/3ab4428f-c2e8-471e-a9f6-4c710654bf34)
 
-The accent color
 
-* Input type: `number`
+| Input | Type |
+|-------|------|
+| font  | text |
 
-### Language
+---
 
-![GetTranslation](https://github.com/HB-Hridoy/th-m-l-t/blob/dev/out/blocks/Language_Set_Property.png?raw=true)
+### 🟩 `FontMaterial`
+> Sets the **material icon font**.
 
-Returns the language code of the translation
+![FontMaterial_Set_Property](https://github.com/user-attachments/assets/802babf6-199b-42a9-8bb6-b6c5be8c1131)
 
-* Input type: `text`
 
-### ThemeMode
+| Input | Type |
+|-------|------|
+| font  | text |
 
-![ThemeMode](https://github.com/HB-Hridoy/th-m-l-t/blob/dev/out/blocks/ThemeMode_Set_Property.png?raw=true)
+---
 
-Returns the active theme mode (e.g., light or dark)
+### 🟩 `ColorPrimary`
+> Sets the **primary color**.
 
-* Input type: `text`
+![ColorPrimary_Set_Property](https://github.com/user-attachments/assets/a0e00b40-0789-4878-96d0-50d9e56f527a)
 
-## <kbd>Getters:</kbd>
 
-### FontRegular
+| Input  | Type   |
+|--------|--------|
+| color  | number |
 
-![FontRegular](https://github.com/HB-Hridoy/th-m-l-t/blob/dev/out/blocks/FontRegular_Get_Property.png?raw=true)
+---
 
-The regular font style
+### 🟩 `ColorSecondary`
+> Sets the **secondary color**.
 
-* Return type: `text`
+![ColorSecondary_Set_Property](https://github.com/user-attachments/assets/107920b4-94cd-4ff3-874a-4b48a27089ff)
 
-### FontBold
 
-![FontBold](https://github.com/HB-Hridoy/th-m-l-t/blob/dev/out/blocks/FontBold_Get_Property.png?raw=true)
+| Input  | Type   |
+|--------|--------|
+| color  | number |
 
-The bold font style
+---
 
-* Return type: `text`
+### 🟩 `ColorAccent`
+> Sets the **accent color**.
 
-### FontMaterial
+![ColorAccent_Set_Property](https://github.com/user-attachments/assets/a079db58-118c-4dee-a357-efcbe083a0e9)
 
-![FontMaterial](https://github.com/HB-Hridoy/th-m-l-t/blob/dev/out/blocks/FontMaterial_Get_Property.png?raw=true)
 
-The material font style
+| Input  | Type   |
+|--------|--------|
+| color  | number |
 
-* Return type: `text`
+---
 
-### ColorPrimary
+### 🟩 `Language`
+> Sets the **active translation language**.
 
-![ColorPrimary](https://github.com/HB-Hridoy/th-m-l-t/blob/dev/out/blocks/ColorPrimary_Get_Property.png?raw=true)
+![Language_Set_Property](https://github.com/user-attachments/assets/9e6b87fe-21b6-4a8a-8042-7df8041642f4)
 
-The primary color
 
-* Return type: `number`
+| Input | Type |
+|-------|------|
+| code  | text |
 
-### ColorSecondary
+---
 
-![ColorSecondary](https://github.com/HB-Hridoy/th-m-l-t/blob/dev/out/blocks/ColorSecondary_Get_Property.png?raw=true)
+### 🟩 `ThemeMode`
+> Sets the **active theme mode** (e.g., `light`, `dark`).
 
-The secondary color
+![ThemeMode_Set_Property](https://github.com/user-attachments/assets/0dd8e315-6e0b-4302-bd63-735656924546)
 
-* Return type: `number`
 
-### ColorAccent
+| Input | Type |
+|-------|------|
+| mode  | text |
 
-![ColorAccent](https://github.com/HB-Hridoy/th-m-l-t/blob/dev/out/blocks/ColorAccent_Get_Property.png?raw=true)
+---
 
-The accent color
+## 🔍 <kbd>Getters</kbd>
 
-* Return type: `number`
+### 🟩 `FontRegular`
+> Gets the **regular font**.
 
-### Language
+![FontRegular_Get_Property](https://github.com/user-attachments/assets/2495fe28-954d-435f-80b6-dcf116e7f482)
 
-![Language](https://github.com/HB-Hridoy/th-m-l-t/blob/dev/out/blocks/Language_Get_Property.png?raw=true)
 
-Returns the language code of the translation
+| Return | Type |
+|--------|------|
+| font   | text |
 
-* Return type: `text`
+---
 
-### ThemeMode
+### 🟩 `FontBold`
+> Gets the **bold font**.
+> 
+![FontBold_Get_Property](https://github.com/user-attachments/assets/e374ba29-c554-4266-84d8-6eaa045e9334)
 
-![ThemeMode](https://github.com/HB-Hridoy/th-m-l-t/blob/dev/out/blocks/ThemeMode_Get_Property.png?raw=true)
+| Return | Type |
+|--------|------|
+| font   | text |
 
-Returns the active theme mode (e.g., light or dark)
+---
 
-* Return type: `text`
+### 🟩 `FontMaterial`
+> Gets the **material font**.
 
+![FontMaterial_Get_Property](https://github.com/user-attachments/assets/d1928dfa-83bb-44c1-892e-c92bd6df540a)
 
-### ErrorOccurred
 
-![ErrorOccurred Event](https://github.com/HB-Hridoy/th-m-l-t/blob/dev/out/blocks/ErrorOccurred_Event.png?raw=true)
+| Return | Type |
+|--------|------|
+| font   | text |
 
-Occurs when an error happens
+---
+
+### 🟩 `ColorPrimary`
+> Gets the **primary color**.
+
+![ColorPrimary_Get_Property](https://github.com/user-attachments/assets/c7644bf2-ebec-43a9-8ce1-e6d91809daba)
+
+
+| Return | Type   |
+|--------|--------|
+| color  | number |
+
+---
+
+### 🟩 `ColorSecondary`
+> Gets the **secondary color**.
+
+![ColorSecondary_Get_Property](https://github.com/user-attachments/assets/d21e0bd7-7734-4a94-94bd-f89f1380638c)
+
+
+| Return | Type   |
+|--------|--------|
+| color  | number |
+
+---
+
+### 🟩 `ColorAccent`
+> Gets the **accent color**.
+
+![ColorAccent_Get_Property](https://github.com/user-attachments/assets/756cbd8e-8c62-42e8-ad7c-a2c4ed8e39fc)
+
+
+| Return | Type   |
+|--------|--------|
+| color  | number |
+
+---
+
+### 🟩 `Language`
+> Gets the **current language code**.
+
+![Language_Get_Property](https://github.com/user-attachments/assets/96e8a0df-fcb5-4713-835e-027fd74e4e03)
+
+
+| Return | Type |
+|--------|------|
+| code   | text |
+
+---
+
+### 🟩 `ThemeMode`
+> Gets the **current theme mode**.
+
+![ThemeMode_Get_Property](https://github.com/user-attachments/assets/e65a704f-87be-4720-8296-baddf934f525)
+
+
+| Return | Type |
+|--------|------|
+| mode   | text |
+
+
+</details>
+
+<details>
+  <summary><kbd>Events</kbd></summary>
+
+
+### 🟨 ErrorOccurred
+
+>Occurs when an error happens
+
+![ErrorOccurred_Event](https://github.com/user-attachments/assets/82d2c986-618a-4f23-ae60-c18196e3c140)
+
 
 | Parameter | Type
 | - | - |
 | errorFrom | text
 | error | text
+
+</details>
