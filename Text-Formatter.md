@@ -62,11 +62,4 @@ If you don’t see the correct formatting:
 - Validate your JSON structures using the validator.
 - Inspect your text formatting for correct bracket syntax.
 
----
-
-## 📘 Related Topics
-
-- [Color Themes Guide](./Color-Themes-Guide.md)
-- [Fonts Configuration](./Fonts-Guide.md)
-- [Translations Schema](./Translations-Guide.md)
 
