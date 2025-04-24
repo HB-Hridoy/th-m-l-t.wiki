@@ -23,7 +23,7 @@ The acronym **ThMLT** stands for **Theme and Multilanguage Translation**. It's a
 ---
 
 ### 🎯 **Get Started**
-To get started with ThMLT, simply follow the [[guidelines here](https://github.com/HB-Hridoy/th-m-l-t/wiki/Guidelines)](https://github.com/HB-Hridoy/th-m-l-t/wiki/Guidelines) and implement the `initialize` block across your screens to leverage powerful theme and translation features.
+To get started with ThMLT, simply follow the [guidelines here](Guidelines) and implement the `initialize` block across your screens to leverage powerful theme and translation features.
 
 ---
 
