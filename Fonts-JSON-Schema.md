@@ -1,121 +1,81 @@
-## 📦 Example
+
+## 📦 JSON Font Configuration
 
 ```json
 {
-  "ProjectName": "ThMLT",
-  "Author": "Hridoy",
+  "ProjectName": "t4",
+  "Author": "hridoy",
   "Version": "1.0",
   "Fonts": {
-    "regular": {
-      "shortFontTag": "r",
-      "fontName": "regular.ttf"
-    },
-    "bold": {
-      "shortFontTag": "b",
-      "fontName": "bold.otf"
-    }
+    "f1": "f1.ttf",
+    "title": "titleFont.otf",
+    "caps": "caps.TTF"
   }
 }
 ```
 
 ---
 
-## ✅ Required Field
+## ✅ Required Fields
 
-- The JSON **must include** a top-level `Fonts` object.
-- Each key inside `Fonts` (e.g., `regular`, `bold`) must be **unique** and represent a font style.
+* Top-level `Fonts` object is **mandatory**.
+* Each entry inside `Fonts` must follow:
 
----
-
-## 📦 Each Font Object Must Include:
-
-| Property       | Type   | Description                                                             |
-|----------------|--------|-------------------------------------------------------------------------|
-| `shortFontTag` | String | A short alias/tag for the font (used in tools and references).         |
-| `fontName`     | String | Font file name with `.ttf` or `.otf` extension.                        |
+  * Key → A **font tag** (used as a reference)
+  * Value → The **font file name**
 
 ---
 
-## 🔤 shortFontTag Rules
+## 📌 Font Tag Rules (Keys of `Fonts`)
 
-- ✅ Must consist only of **letters** and **underscores**: `[a-zA-Z_]`
-- ✅ Length must be **between 1 and 6 characters**
-- ❌ Cannot be one of the **reserved keywords**:
-    - `default`
-    - `null`
-    - `thmlt`
-- ⚠️ Duplicate `shortFontTag` values are **not allowed**
-- If any of these rules are broken, a fallback like `f1`, `f2`, ... will be used
+* ✅ Must match: `[a-zA-Z_][a-zA-Z0-9_]{0,31}`
 
----
+  * Starts with a letter or underscore
+  * Allows letters, digits, and underscores
+  * Max length: 32 characters
+* ❌ Cannot use reserved tags:
 
-## 📁 fontName Rules
+  * `default`
+  * `null`
+  * `thmlt`
+* ❌ Duplicates are not allowed
 
-- Must be a valid string ending in:
-    - `.ttf`
-    - `.otf`
-- File extension is **case-sensitive**
-- Duplicates are allowed, but extension must be valid
+If invalid, the tag will be renamed automatically (e.g., `f1`, `f2`, etc.)
 
 ---
 
-## 💡 Example with All Rules Applied
+## 📁 Font File Name Rules (Values of `Fonts`)
+
+* Must be a valid string ending in:
+
+  * `.ttf`
+  * `.otf`
+* ✅ File extension is **case-insensitive**
+* ❌ Other formats like `.woff`, `.svg`, etc. are not supported
+* ✅ Duplicates allowed if needed
+
+---
+
+## ❌ Invalid Example
 
 ```json
 {
   "Fonts": {
-    "regular": {
-      "shortFontTag": "r",
-      "fontName": "regular.ttf"
-    },
-    "display": {
-      "shortFontTag": "disp_1",
-      "fontName": "display.otf"
-    },
-    "caps": {
-      "shortFontTag": "CAP",
-      "fontName": "caps.ttf"
-    }
+    "default": "MyFont.woff",
+    "123": "notAFont.ttf",
+    "long-tag-name-that-is-way-too-long-for-the-spec": "a.otf"
   }
 }
 ```
 
----
-
-## ❌ Invalid Example (will be auto-corrected)
+➡ **Will be auto-corrected to**:
 
 ```json
 {
   "Fonts": {
-    "regular": {
-      "fontName": "regular.otf"
-    },
-    "default": {
-      "shortFontTag": "default",
-      "fontName": "xyz.woff"
-    },
-    "caps": "notAnObject"
-  }
-}
-```
-
-➡ Will be corrected to:
-
-```json
-{
-  "Fonts": {
-    "regular": {
-      "shortFontTag": "f1",
-      "fontName": "regular.otf"
-    },
-    "default": {
-      "shortFontTag": "f2",
-      "fontName": "default.ttf"
-    },
-    "caps": {
-      "shortFontTag": "f3",
-      "fontName": "default.ttf"
-    }
+    "f1": "default.ttf",
+    "f2": "notAFont.ttf",
+    "f3": "a.otf"
   }
 }
 ```
@@ -124,5 +84,7 @@
 
 ## ✅ Best Practices
 
-- Keep shortFontTags **short and descriptive**
-- Use consistent naming for keys and font files
+* Use meaningful and short font tags (`"body"`, `"h1"`, `"logo"`, etc.)
+* Keep font file names consistent with your assets
+* Avoid using reserved keywords or numeric-only tags
+
